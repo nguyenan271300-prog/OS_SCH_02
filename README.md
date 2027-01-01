@@ -1,30 +1,22 @@
+# OS_SCH_02: SJF không độc quyền và SRTF
 
-1.OS_SCH_02
+## Yêu cầu
+Windows, g++ (MinGW-w64) hỗ trợ C++17, đã thêm vào PATH.
 
-2.Topic
-Comparison of SJF Non-preemptive and SRTF Scheduling Algorithms.
+## Build và chạy
+Trong terminal VS Code, tại thư mục gốc:
 
-3.Programming Language
-C++17
+    .\build.bat
 
-4.Framework
-Win32 API
+Lệnh này build và chạy test, sau đó build và mở ứng dụng. Bấm **Mo CSV va chay**, chọn `input/sample.csv`.
 
-5.Project Objectives
-- Implement SJF Non-preemptive.
-- Implement SRTF.
-- Calculate scheduling metrics.
-- Visualize CPU scheduling using Gantt Chart.
-- Import and export CSV files.
-- Compare the two scheduling algorithms.
+## Input
+CSV có header `pid,arrival,burst`; arrival 0..1e9, burst 1..1e9, PID không trùng, không chứa dấu phẩy.
 
-6.Team Members
-- TV1: Leader and System Integration
-- TV2: SJF Algorithm
-- TV3: SRTF Algorithm
-- TV4: Metrics and CSV
-- TV5: GUI Development
-- TV6: Gantt Chart and Testing
+## Output (dự kiến)
+Bấm **Xuat CSV**, chọn thư mục `output` và nhập tên (vd `kq`): được `kq_sjf_trace.csv`, `kq_sjf_metrics.csv` và 2 file `kq_srtf_...`.
 
-7.Project Structure
-See the project folders for source code, tests, input, output and documentation.
+## Quy tắc
+- Tie: burst (SRTF: thời gian còn lại), rồi arrival, rồi PID theo thứ tự chuỗi.
+- SRTF chỉ cắt ngang khi tiến trình khác còn lại nhỏ hơn hẳn.
+- Chuyển CPU: đổi sang tiến trình khác, không tính lần nạp đầu, bỏ qua IDLE; chi phí chuyển coi như 0.
