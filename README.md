@@ -8,7 +8,7 @@ Comparison of SJF Non-preemptive and SRTF Scheduling Algorithms.
 C++17
 
 4.Framework
-Qt Widgets,...
+Win32 API
 
 5.Project Objectives
 - Implement SJF Non-preemptive.
